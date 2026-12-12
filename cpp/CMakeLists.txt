@@ -11,4 +11,3 @@ target_include_directories(example1_cpp PRIVATE "source")
 
 find_package(ScapixJavaAPI REQUIRED)
 target_link_libraries(example1_cpp PRIVATE scapix::java_api)
-scapix_java_api_source_group()
