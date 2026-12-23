@@ -7,7 +7,7 @@ target_sources(example1_cpp PRIVATE ${sources})
 target_include_directories(example1_cpp PRIVATE "source")
 
 # optionally override API selection
-# set(SCAPIX_JAVA_API "jdk-11" CACHE STRING "" FORCE)
+# set(SCAPIX_JAVA_API "jdk-25")
 
 find_package(ScapixJavaAPI REQUIRED)
 target_link_libraries(example1_cpp PRIVATE scapix::java_api)
