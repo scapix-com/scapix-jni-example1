@@ -1,6 +1,8 @@
+find_package(ScapixJNI REQUIRED)
+find_package(Java REQUIRED COMPONENTS Development)
 include(UseJava)
 
-file(GLOB_RECURSE sources "*.java")
+file(GLOB_RECURSE sources CONFIGURE_DEPENDS "*.java")
 source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" PREFIX "java" FILES ${sources})
 
 # Java sources of scapix-jni compiled into example1 jar, with their R8 and ProGuard keep rules.
