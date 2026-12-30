@@ -3,6 +3,7 @@
 
 #include <scapix/core/immortal.h>
 #include <scapix/jni/native_method.h>
+#include <scapix/jni/weak_map.h>
 #include <scapix/java_api/java/lang/String.h>
 
 namespace example1 {
@@ -13,14 +14,14 @@ using namespace scapix::java_api;
 // Implement native methods as (non-static) C++ member functions.
 // This can be done when Java object has assisiated C++ object.
 // We provide convert_this() function to convert Java object to corresponding C++ object,
-// in this case using map of java objects to C++ objects.
+// in this case using weak_map of Java objects to C++ objects, which does not keep Java objects alive.
 
 class class3
 {
 public:
 
-	jni::ref<java::lang::String> function1(jni::ref<jni::array<java::lang::String>>);
-	static jni::ref<java::lang::String> function2(jni::ref<jni::class_>, jni::ref<jni::array<java::lang::String>>);
+	jni::local_ref<java::lang::String> function1(jni::ref<jni::array<java::lang::String>>);
+	static jni::local_ref<java::lang::String> function2(jni::ref<jni::class_>, jni::ref<jni::array<java::lang::String>>);
 
 	using native_methods = jni::native_methods
 	<
@@ -35,10 +36,10 @@ public:
 
 
 // C++ destructors for global (static) objects are called when JNI API is no longer available.
-// When such objects store owning references (global_ref or weak_ref), they should be declared "immortal",
+// When such objects store owning references (global_ref, weak_ref or weak_map), they should be declared "immortal",
 // to prevent destructor execution.
 
-inline scapix::immortal<std::unordered_map<jni::weak_ref<jni::object<"com/scapix/example1/Class3">>, std::unique_ptr<class3>>> object_map;
+inline scapix::immortal<jni::weak_map<jni::object<"com/scapix/example1/Class3">, class3>> object_map;
 
 } // namespace example1
 
@@ -51,12 +52,7 @@ namespace scapix::jni {
 template <std::same_as<example1::class3> T>
 T& convert_this(jni::ref<object<"com/scapix/example1/Class3">> x)
 {
-	auto i = ::example1::object_map.try_emplace(x);
-
-	if (!i.first->second)
-		i.first->second = std::make_unique<example1::class3>();
-
-	return *i.first->second;
+	return ::example1::object_map.try_emplace(x).first;
 }
 
 } // namespace scapix::jni

@@ -18,8 +18,8 @@ class class2
 {
 public:
 
-	jni::ref<java::lang::String> function1(jni::ref<jni::array<java::lang::String>>);
-	static jni::ref<java::lang::String> function2(jni::ref<jni::class_>, jni::ref<jni::array<java::lang::String>>);
+	jni::local_ref<java::lang::String> function1(jni::ref<jni::array<java::lang::String>>);
+	static jni::local_ref<java::lang::String> function2(jni::ref<jni::class_>, jni::ref<jni::array<java::lang::String>>);
 	void finalize();
 
 	using native_methods = jni::native_methods

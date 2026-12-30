@@ -7,7 +7,7 @@ It provides type-safe APIs and automatic resource management, with zero runtime 
 
 - [class1](https://github.com/scapix-com/scapix-jni-example1/blob/master/cpp/source/example1/class1.h) - using C++ free functions.
 - [class2](https://github.com/scapix-com/scapix-jni-example1/blob/master/cpp/source/example1/class2.h) - using C++ non-static member functions, with "ptr" field in Java objects.
-- [class3](https://github.com/scapix-com/scapix-jni-example1/blob/master/cpp/source/example1/class3.h) - using C++ non-static member functions, with `std::unordered_map` of Java refs to C++ objects.
+- [class3](https://github.com/scapix-com/scapix-jni-example1/blob/master/cpp/source/example1/class3.h) - using C++ non-static member functions, with `jni::weak_map` of Java objects to C++ objects.
 
 ```java {title="Java"}
 package com.scapix.example1;
@@ -30,8 +30,8 @@ namespace example1 {
 namespace jni = scapix::jni;
 using namespace scapix::java_api;
 
-jni::ref<java::lang::String> class1_function1(jni::ref<jni::object<"com/scapix/example1/Class1">>, jni::ref<jni::array<java::lang::String>>);
-jni::ref<java::lang::String> class1_function2(jni::ref<jni::class_>, jni::ref<jni::array<java::lang::String>>);
+jni::local_ref<java::lang::String> class1_function1(jni::ref<jni::object<"com/scapix/example1/Class1">>, jni::ref<jni::array<java::lang::String>>);
+jni::local_ref<java::lang::String> class1_function2(jni::ref<jni::class_>, jni::ref<jni::array<java::lang::String>>);
 
 using class1_native_methods = jni::native_methods
 <

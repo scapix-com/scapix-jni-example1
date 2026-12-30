@@ -14,8 +14,8 @@ using namespace scapix::java_api;
 // For a static method, the first parameter must be ref<class_> (or compatible).
 // JNI signature is deduced automatically.
 
-jni::ref<java::lang::String> class1_function1(jni::ref<jni::object<"com/scapix/example1/Class1">>, jni::ref<jni::array<java::lang::String>>);
-jni::ref<java::lang::String> class1_function2(jni::ref<jni::class_>, jni::ref<jni::array<java::lang::String>>);
+jni::local_ref<java::lang::String> class1_function1(jni::ref<jni::object<"com/scapix/example1/Class1">>, jni::ref<jni::array<java::lang::String>>);
+jni::local_ref<java::lang::String> class1_function2(jni::ref<jni::class_>, jni::ref<jni::array<java::lang::String>>);
 
 using class1_native_methods = jni::native_methods
 <
